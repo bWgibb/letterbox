@@ -1,0 +1,24 @@
+[Unit]
+Description=Sends Letterbox's scheduled email on time (server/send_later.py)
+# Keep trying, however often it fails.
+StartLimitIntervalSec=0
+
+[Service]
+Type=notify
+# The installed copy, so work in progress in the repo never runs here.
+ExecStart=/usr/bin/python3 -I %h/.local/lib/letterbox-send-later/send_later.py
+Restart=always
+RestartSec=5
+# The loop says it's alive at least every 15 seconds. One that hangs is restarted.
+WatchdogSec=300
+# Long enough to finish a send that has begun.
+TimeoutStopSec=90
+MemoryMax=512M
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/.local/share/letterbox-send-later
+PrivateTmp=yes
+
+[Install]
+WantedBy=default.target

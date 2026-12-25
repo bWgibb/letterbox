@@ -1,0 +1,10 @@
+{
+  "accounts": [
+    {"email": "you@example.com", "name": "Work", "client": "~/Library/Application Support/letterbox/google-client.json"},
+    {"email": "you@gmail.com", "name": "Personal", "client": "~/Library/Application Support/letterbox/google-client.json"}
+  ],
+  "ownAddresses": [],
+  "user": "Alex",
+  "labels": {"needsUser": "Agents/Needs Me", "working": "Agents/Working", "ready": "Ready to archive"},
+  "summaries": false
+}

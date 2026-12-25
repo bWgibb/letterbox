@@ -1,0 +1,15 @@
+#!/bin/bash
+# letterbox: the command line for agents. On Alex's Mac it asks the Letterbox app. Anywhere else it runs itself there over SSH,
+# with each argument quoted, so spaces and quotes in a subject arrive as they were typed.
+no() { printf '{"error":{"code":"%s","message":"%s"},"ok":false}\n' "$1" "$2"; }
+app="$HOME/Applications/Letterbox.app/Contents/MacOS/letterbox"
+[[ -x "$app" ]] && exec "$app" --agent "$@"
+# On a Mac there's nowhere else to go, or it would end up calling itself. The app is away for a moment during an install.
+if [[ "$(uname)" = Darwin ]]; then no app_missing "Letterbox isn't installed on this Mac, or is being replaced right now. Try again in a minute."; exit 1; fi
+# Only --body - reads what is piped in. Anything else leaves that to whoever called this.
+in=(-n); was=; for a in "$@"; do [[ "$a" = --body=- || ( "$was" = --body && "$a" = - ) ]] && in=(); was="$a"; done
+# In single quotes, which every shell reads the same way. The Mac's own shell is zsh.
+q="'"; line='"$HOME/.local/bin/letterbox"'; for a in "$@"; do line+=" '${a//$q/$q\\$q$q}'"; done
+ssh ${in[@]+"${in[@]}"} -o BatchMode=yes -o ConnectTimeout=10 mac "$line"; r=$?
+[[ $r = 255 ]] && no mac_away "The Mac can't be reached, or the connection broke. If this was a change, look whether it was made before you try again."
+exit $r

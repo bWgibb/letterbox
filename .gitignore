@@ -1,0 +1,13 @@
+# Your own settings and sign-ins. Never commit these.
+/config.json
+Resources/config.json
+credentials*.json
+client_secret*.json
+google-client*.json
+*token*.json
+*.sqlite*
+*.eml
+.build/
+shots/
+.DS_Store
+__pycache__/
